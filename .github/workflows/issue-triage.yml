@@ -1,0 +1,43 @@
+name: Claude Issue Triage
+
+on:
+  issues:
+    types: [opened, edited]
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Analiza el issue #${{ github.event.issue.number }} del repositorio ${{ github.repository }}.
+
+            Contexto del proyecto: Tetris en JavaScript vanilla, sin build ni dependencias.
+            El código vive en game.js (lógica y estado del juego), index.html (estructura DOM)
+            y style.css (estilos). Ver CLAUDE.md en la raíz para más detalle de la arquitectura.
+
+            Tareas:
+            1. Ejecuta `gh label list` para ver las etiquetas que ya existen en el repositorio.
+               Asigna al issue las que correspondan con
+               `gh issue edit ${{ github.event.issue.number }} --add-label "<label>"`.
+               Usa ÚNICAMENTE etiquetas que ya existan — no crees etiquetas nuevas.
+               Si ninguna etiqueta encaja bien, no asignes ninguna.
+            2. Tu respuesta final se publicará como comentario en el issue. Escribe ahí un
+               diagnóstico general del problema: qué se está pidiendo o qué está fallando,
+               en qué archivo(s)/función(es) de game.js, index.html o style.css probablemente
+               haya que trabajar, posibles causas si es un bug, y una sugerencia de enfoque
+               para la solución. NO implementes código todavía — este diagnóstico es
+               preparación para una implementación posterior.
+          claude_args: |
+            --allowedTools "Bash(gh label list:*),Bash(gh issue edit:*)"
