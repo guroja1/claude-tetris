@@ -39,5 +39,10 @@ jobs:
                haya que trabajar, posibles causas si es un bug, y una sugerencia de enfoque
                para la solución. NO implementes código todavía — este diagnóstico es
                preparación para una implementación posterior.
+               El comentario debe estar escrito en formato Markdown válido y bien
+               interpretable por GitHub (usa encabezados, listas, y bloques de código con
+               ``` para nombres de archivo/función cuando corresponda).
+            3. Asegúrate de haber asignado las etiquetas apropiadas del paso 1 antes de
+               finalizar — no dejes el issue sin etiquetar si existe una etiqueta que encaje.
           claude_args: |
             --allowedTools "Bash(gh label list:*),Bash(gh issue edit:*)"
