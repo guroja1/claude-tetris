@@ -20,6 +20,7 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          track_progress: true
           prompt: |
             Analiza el issue #${{ github.event.issue.number }} del repositorio ${{ github.repository }}.
 
@@ -45,4 +46,4 @@ jobs:
             3. Asegúrate de haber asignado las etiquetas apropiadas del paso 1 antes de
                finalizar — no dejes el issue sin etiquetar si existe una etiqueta que encaje.
           claude_args: |
-            --allowedTools "Bash(gh label list:*),Bash(gh issue edit:*)"
+            --allowedTools "Read,Grep,Glob,Bash(gh label list:*),Bash(gh issue edit:*)"
