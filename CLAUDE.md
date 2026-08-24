@@ -27,7 +27,7 @@ Three files cooperate, each with a single responsibility:
 
 ### Key mechanics in `game.js`
 
-- **Board model**: `board` is a `ROWS × COLS` matrix; each cell is `0` (empty) or a piece color index (1–7).
+- **Board model**: `board` is a `ROWS × COLS` matrix; each cell is `0` (empty) or a piece color index (1–8).
 - **Pieces**: defined as square matrices in `PIECES`. Rotation (`rotateCW`) transposes + reverses rows — there is no per-piece rotation state table (no SRS), just a generic matrix rotation.
 - **Collision** (`collide`): checks board bounds and cell occupancy for a shape at a given offset.
 - **Wall kicks** (`tryRotate`): after rotating, tries offsets `[0, -1, 1, -2, 2]` columns until one doesn't collide, else the rotation is discarded.
