@@ -126,6 +126,57 @@ body {
   transform: translateX(20px);
 }
 
+/* ---- Skin select ---- */
+.skin-select {
+  background: var(--switch-bg);
+  border: 1px solid var(--switch-border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.skin-select:focus {
+  outline: 1px solid var(--switch-knob);
+}
+
+/* ---- Skins (independent of light/dark theme) ---- */
+body.skin-neon {
+  --border: #ff2fd4;
+  --board-bg: #0a0016;
+}
+
+body.skin-neon #board,
+body.skin-neon #next-canvas {
+  box-shadow: 0 0 24px rgba(255, 47, 212, 0.35), 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+body.skin-neon.light {
+  --board-bg: #fdf0fb;
+  --border: #ff2fd4;
+}
+
+body.skin-pastel {
+  --border: #e3cfe0;
+  --board-bg: #fdf7fb;
+}
+
+body.skin-pastel.light {
+  --board-bg: #fffaf6;
+}
+
+body.skin-pixel {
+  --border: #4a4a2a;
+  --board-bg: #10100a;
+}
+
+body.skin-pixel.light {
+  --board-bg: #eeeee0;
+}
+
 .game-container {
   display: flex;
   gap: 20px;
