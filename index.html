@@ -37,6 +37,20 @@
           <canvas id="next-canvas" width="120" height="120"></canvas>
         </div>
 
+        <div class="panel-section records-panel">
+          <span class="label">RÉCORDS</span>
+          <ol id="hs-list" class="hs-list"></ol>
+          <div class="hs-stat">
+            <span class="hs-stat-label">Mejor combo</span>
+            <span class="hs-stat-value" id="hs-best-combo">0</span>
+          </div>
+          <div class="hs-stat">
+            <span class="hs-stat-label">Máx. líneas</span>
+            <span class="hs-stat-value" id="hs-max-lines">0</span>
+          </div>
+          <button id="reset-scores-btn" class="reset-btn">Reiniciar récords</button>
+        </div>
+
         <div class="panel-section controls">
           <span class="label">CONTROLS</span>
           <ul>
@@ -54,6 +68,14 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div id="new-record-row" class="new-record-row hidden">
+          <span class="new-record-label">¡Nuevo récord!</span>
+          <div class="new-record-form">
+            <input id="name-input" type="text" maxlength="10" placeholder="Tu nombre" />
+            <button id="save-score-btn">Guardar</button>
+          </div>
+        </div>
+        <ol id="overlay-hs-list" class="hs-list"></ol>
         <button id="restart-btn">Reiniciar</button>
       </div>
     </div>
